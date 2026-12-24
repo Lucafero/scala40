@@ -1,5 +1,5 @@
 // Tiene l'app salvata sul telefono, così si apre anche senza rete.
-const VERSION = '202612141715';
+const VERSION = '202612240928';
 const CACHE = `scala40-${VERSION}`;
 const FILES = ['./', 'index.html', `app.js?v=${VERSION}`, 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', (e) => {
