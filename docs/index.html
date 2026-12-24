@@ -192,27 +192,32 @@ html[data-sync=attesa] .brand b::after{content:'salvo…';margin-left:8px;font-s
 </head>
 <body>
 <div id="boot"><b>Scala 40</b><p>Caricamento…</p></div>
-<script type="module" src="app.js?v=202612240928"></script>
+<script type="module" src="app.js?v=202612240931"></script>
 <script>
 (function(){
   try{
     var g=localStorage.getItem('s40-gioco');
     if(!g||g.length<16||localStorage.getItem('s40-vedi')==='1')return;
     var f=document.createElement('footer');f.className='invite-foot';
-    var b=document.createElement('button');b.type='button';b.className='invite-btn';b.textContent='Invita Michela';
-    b.addEventListener('click',async function(){
-      var url=location.origin+location.pathname+'#g='+encodeURIComponent(g);
-      if(navigator.share){
-        try{await navigator.share({title:'Scala 40',text:'Apri la nostra Scala 40 e installala sul telefono:',url:url});return;}
-        catch(e){if(e&&e.name==='AbortError')return;}
-      }
-      try{
-        await navigator.clipboard.writeText(url);
-        b.textContent='Link copiato';
-        setTimeout(function(){b.textContent='Invita Michela';},2500);
-      }catch(e){prompt('Copia il link per Michela:',url);}
-    });
-    f.appendChild(b);document.body.appendChild(f);
+    function make(label,suffix,text){
+      var b=document.createElement('button');b.type='button';b.className='invite-btn';b.textContent=label;
+      b.addEventListener('click',async function(){
+        var url=location.origin+location.pathname+'#g='+encodeURIComponent(g)+suffix;
+        if(navigator.share){
+          try{await navigator.share({title:'Scala 40',text:text,url:url});return;}
+          catch(e){if(e&&e.name==='AbortError')return;}
+        }
+        try{
+          await navigator.clipboard.writeText(url);
+          b.textContent='Link copiato';
+          setTimeout(function(){b.textContent=label;},2500);
+        }catch(e){prompt('Copia il link per Michela:',url);}
+      });
+      return b;
+    }
+    f.appendChild(make('Invita Michela','','Apri la nostra Scala 40 e installala sul telefono:'));
+    f.appendChild(make('Solo lettura','&vedi','Guarda la nostra Scala 40, solo lettura:'));
+    document.body.appendChild(f);
   }catch(e){}
 })();
 </script>
