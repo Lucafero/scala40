@@ -2,6 +2,7 @@
 import { initializeApp } from 'firebase/app';
 import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, doc, setDoc, onSnapshot } from 'firebase/firestore';
 import { startApp } from './app.js';
+import { avviaNovita } from './novita.js';
 import SEED from './seed.json';
 
 const firebaseConfig = {
@@ -19,6 +20,9 @@ const LSG = 's40-gioco', LSV = 's40-vedi', LSU = 's40-annulla';
 const ls = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
 
 // Il link d'invito è #g=CODICE (per scrivere) oppure #g=CODICE&vedi (solo per vedere).
+// giaUsata va letto prima di salvare il codice del link: distingue chi usava
+// già l'app (novità da mostrargli) dalla prima installazione.
+const giaUsata = !!ls.get(LSG);
 const h = new URLSearchParams(location.hash.slice(1));
 let g = h.get('g');
 if (g) {
@@ -77,6 +81,8 @@ if (!g || g.length < 16) {
     if (s.metadata.hasPendingWrites) return; // è una nostra modifica non ancora arrivata
     if (remoteCb) remoteCb(d);
   }, (e) => { console.error(e); if (!started) say('Non riesco a leggere i dati: controlla la connessione.'); });
-
-  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 }
+
+// Pulsante nuova versione + schermata Novità: parte sempre, anche prima
+// dell'accesso alla partita; le novità aspettano la prima apertura sicura.
+avviaNovita({ giaUsata });
