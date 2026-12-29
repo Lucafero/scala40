@@ -1,3 +1,5 @@
+import { avviaBackup } from './backup.js';
+
 export function startApp(env){
 const MESI=['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'];
 const P={L:'Luca',M:'Michela'};const other=p=>p==='L'?'M':'L';
@@ -256,6 +258,7 @@ app.addEventListener('submit',e=>{e.preventDefault();if(readOnly)return;const v=
   snap('nuova sfida');S.matches.push(m);cur=m.id;tab='partita';save();return}
  if(f==='addp'){const t=v('at'),o=v('ao');snap('voce aggiunta al palmares');if(t==='mese'){const at=v('am');if(!at)return;S.pal.push({id:'x'+uid(),t,at,owner:o,log:[]})}else{const n=(v('an')||'').trim();if(!n)return;S.pal.push({id:'x'+uid(),t,name:n,at:v('am')||thisMonth(),owner:o,log:[]})}save()}
 });
+avviaBackup({getState:()=>S,readOnly,restore:dati=>{if(readOnly)return;snap('backup ripristinato');const undo=S.undo,redo=S.redo,rev=S.rev;S={...dati,rev,undo,redo};editH=null;open=null;penOpen=false;tab='partita';cur=active()[0]?.id||null;flash='Backup ripristinato. Se hai sbagliato, usa Annulla.';save()}});
 render();
 if(readOnly)document.body.classList.add('ro');
 env.onRemote(ns=>{if((ns.rev||0)<(S.rev||0))return;const keep=['hL','hM','pp'].map(id=>{const e=document.getElementById(id);return e?[id,e.value,document.activeElement===e]:null}).filter(Boolean);ns.undo=S.undo;ns.redo=S.redo;S=ns;render();for(const [id,v,f] of keep){const e=document.getElementById(id);if(e){e.value=v;if(f)e.focus()}}});

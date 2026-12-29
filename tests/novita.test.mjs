@@ -18,8 +18,8 @@ test('elenco novità: versione corrente in cima, versioni in ordine decrescente'
 });
 
 test('confronto versione: mostra solo le voci più nuove di quella vista', () => {
-  assert.deepEqual(novitaDaMostrare('1.0', true).map((n) => n.v), ['1.1']);
-  assert.deepEqual(novitaDaMostrare('0.9', true).map((n) => n.v), ['1.1', '1.0']);
+  assert.deepEqual(novitaDaMostrare('1.0', true).map((n) => n.v), NOVITA.filter((n) => verNum(n.v) > verNum('1.0')).map((n) => n.v));
+  assert.deepEqual(novitaDaMostrare('0.9', true).map((n) => n.v), NOVITA.map((n) => n.v));
 });
 
 test('una sola volta: con la versione corrente già vista non compare niente', () => {
@@ -31,10 +31,11 @@ test('una sola volta: con la versione corrente già vista non compare niente', (
 
 test('chi usava già l’app senza segno vede anche i pulsanti invito del 24 dicembre', () => {
   const voci = novitaDaMostrare(null, true);
-  assert.deepEqual(voci.map((n) => n.v), ['1.1', '1.0']);
-  assert.match(voci[1].cose.join(' '), /Invita Michela/);
-  assert.match(voci[1].cose.join(' '), /Solo lettura/);
-  assert.match(voci[0].cose.join(' '), /Nuova versione disponibile/);
+  assert.deepEqual(voci.map((n) => n.v), NOVITA.map((n) => n.v));
+  const invito = voci.find((n) => n.v === '1.0');
+  assert.match(invito.cose.join(' '), /Invita Michela/);
+  assert.match(invito.cose.join(' '), /Solo lettura/);
+  assert.match(voci.find((n) => n.v === '1.1').cose.join(' '), /Nuova versione disponibile/);
 });
 
 test('prima installazione: solo l’ultima voce, niente elenco storico', () => {
@@ -99,4 +100,5 @@ test('coerenza docs/: stessa versione di build in index, sw e app.js', () => {
   assert.ok(app.includes('SKIP_WAITING'), 'attivazione solo al tocco nella copia pubblicata');
   assert.ok(app.includes('Invita Michela'), 'pulsanti invito ancora presenti');
   assert.ok(index.includes('Invita Michela') && index.includes('Solo lettura'));
+  assert.ok(app.includes('Scarica backup') && app.includes('Ripristina questi dati'), 'pulsante Backup nella copia pubblicata');
 });

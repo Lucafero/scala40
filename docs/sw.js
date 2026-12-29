@@ -2,7 +2,7 @@
 // La copia nuova NON si attiva da sola: resta in attesa e parte solo quando
 // Luca o Michela toccano "Nuova versione disponibile" (messaggio SKIP_WAITING),
 // così la pagina non si ricarica mai mentre si segnano i punti.
-const VERSION = '202612290819';
+const VERSION = '202612291532';
 const CACHE = `scala40-${VERSION}`;
 const FILES = ['./', 'index.html', `app.js?v=${VERSION}`, 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', (e) => {

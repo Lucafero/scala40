@@ -8,10 +8,14 @@
 // Novità compare una sola volta, alla prima apertura sicura dopo
 // l'aggiornamento (mai mentre si segnano i punti o con una finestra aperta).
 
-export const VERSIONE = '1.1';
+export const VERSIONE = '1.2';
 
 // Novità mostrate una volta, al primo avvio dopo l'aggiornamento (la più recente in cima).
 export const NOVITA = [
+  { v: '1.2', data: '29 dicembre 2026', cose: [
+    '💾 In fondo alla pagina c’è il pulsante «Backup»: scarica una copia di partite, mani e palmares in un file.',
+    '↩️ Chi può modificare la partita può anche ripristinare i dati da quel file, dopo aver visto il riepilogo e confermato. Il ripristino si può annullare con «Annulla».',
+  ] },
   { v: '1.1', data: '29 dicembre 2026', cose: [
     '🔄 Da ora, quando c’è una versione nuova dell’app, compare il pulsante «Nuova versione disponibile»: l’app si aggiorna solo quando lo tocchi tu, mai da sola mentre stai segnando i punti.',
     '✨ Dopo l’aggiornamento compare questa finestra con l’elenco delle modifiche.',
